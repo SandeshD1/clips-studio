@@ -1,0 +1,50 @@
+[
+ {
+  "id": "n1",
+  "text": "Why does cutting an onion make you cry?",
+  "voice": "af_heart",
+  "speed": 0.9
+ },
+ {
+  "id": "n2",
+  "text": "Most people say the juice splashes into your eyes.",
+  "voice": "af_heart",
+  "speed": 0.95
+ },
+ {
+  "id": "n3",
+  "text": "It doesn't. It's a gas.",
+  "voice": "af_heart",
+  "speed": 0.9
+ },
+ {
+  "id": "n4",
+  "text": "Each onion cell keeps sulfur compounds and an enzyme apart.",
+  "voice": "af_heart",
+  "speed": 0.97
+ },
+ {
+  "id": "n5",
+  "text": "Your knife breaks the wall, and they mix.",
+  "voice": "af_heart",
+  "speed": 0.95
+ },
+ {
+  "id": "n6",
+  "text": "A second enzyme turns the sulfur into a gas that drifts upward.",
+  "voice": "af_heart",
+  "speed": 0.97
+ },
+ {
+  "id": "n7",
+  "text": "It reaches the nerves in your eyes, and they wash it out with tears.",
+  "voice": "af_heart",
+  "speed": 0.97
+ },
+ {
+  "id": "n8",
+  "text": "So chill the onion first, and use a sharp knife.",
+  "voice": "af_heart",
+  "speed": 0.92
+ }
+]

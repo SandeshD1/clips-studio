@@ -299,3 +299,10 @@ editing/voices/
 editing/shorts/*/assets/
 editing/shorts/*/renders/
 editing/shorts/*/.hyperframes/
+editing/films/*/out/
+editing/films/*/*.mp4
+editing/films/*/mix.wav
+editing/films/*/vo/
+editing/films/*/foley/
+editing/films/*/fonts/*.ttf
+editing/films/*/fonts/*.svg

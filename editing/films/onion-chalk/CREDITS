@@ -1,0 +1,32 @@
+Why Onions Make You Cry: Chalkboard style film
+
+Made with the Lemo-Opuscar library (github.com/SandeshD1/lemo-opuscar, fork of github.com/lemomo-ai/lemo-opuscar).
+Films made with the library belong to their maker; the engine code copied into js/ and tools/ is MIT.
+
+IMAGES, FOOTAGE, MODELS
+- None. Wall, boards, frame, tray, clock and chalk are drawn in code. No photographs, no AI-generated images.
+
+FONTS (SIL Open Font License 1.1; licence texts in fonts/)
+- EMS Delight and EMS Casual Hand (single-stroke SVG fonts; derivatives of Delius by Natalia Raices and Covered By Your
+  Grace by Kimberly Geswein; SVG conversion by Sheldon B. Michaels and Windell H. Oskay, gitlab.com/oskay/svg-fonts).
+- LXGW WenKai v1.530 (github.com/lxgw/LxgwWenKai), subset to Latin for the subtitles (fonts/sub.ttf).
+
+VOICE
+- Kokoro-82M (Apache 2.0), voice af_heart, offline, via the library's core/tts/tts.py; every line checked with
+  faster-whisper (MIT).
+
+SOUND
+- "Chalkboard-writing.ogg" by Tomproberts, Wikimedia Commons, CC0 1.0.
+- "WWS Chalk.ogg" by Work With Sounds / La Fonderie (Work With Sounds with Wikimedia Sverige), Wikimedia Commons,
+  CC BY 4.0 (creativecommons.org/licenses/by/4.0). Cut into grains, filtered and layered.
+  >>> Credit line for the video description: Chalk sound: "WWS Chalk" by Work With Sounds / La Fonderie, CC BY 4.0.
+- Music samples (CC0): VS Chamber Orchestra: Community Edition and Versilian Community Sample Library (Versilian
+  Studios): marimba, pizzicato contrabass. Nylon guitar: physical model (core/audio/pluck.py).
+- Panel roll, felt wipe, knife whoosh, school bell, room tone: synthesised in audio.py.
+
+FACTS
+- Onion cells keep S-alk(en)yl cysteine sulfoxides and the enzyme alliinase in separate compartments; cutting mixes them;
+  lachrymatory-factor synthase turns the resulting sulfenic acid into syn-propanethial-S-oxide, a volatile gas that
+  stimulates sensory nerves of the eye, which responds with tears. Imai S. et al., "An onion enzyme that makes the
+  eyes water", Nature 419, 685 (2002). Chilling slows the reactions and the gas's evaporation; a sharp knife crushes
+  fewer cells.
