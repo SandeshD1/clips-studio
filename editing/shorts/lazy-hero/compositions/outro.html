@@ -1,0 +1,17 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #outro-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
+    <canvas id="outro-cv" width="1080" height="1920"></canvas>
+  </div>
+  <script>
+    const cv = document.getElementById("outro-cv"), ctx = cv.getContext("2d");
+    const start = 67.89, o = { t: 0 };
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(o, { t: 0 }, { t: 10.2, duration: 10.2, ease: "none", onUpdate: () => window.Film.draw(ctx, start + o.t) }, 0);
+    window.Film.draw(ctx, start);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

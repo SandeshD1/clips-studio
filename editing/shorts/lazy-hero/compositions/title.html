@@ -1,0 +1,18 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ti { position: absolute; left: 130px; width: 820px; top: 330px; text-align: center; font-family: "Archivo Black", sans-serif; color: #141414; line-height: .98; }
+    #ti-a { display: block; font-size: 84px; }
+    #ti-b { display: block; font-size: 112px; color: #d0302a; -webkit-text-stroke: 4px #141414; }
+  </style>
+  <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
+    <div id="ti" class="clip" data-start="0" data-duration="2.8" data-track-index="1"><span id="ti-a">AALSI STICKMAN</span><span id="ti-b">BANA HERO!</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ti-a", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: "back.out(2)" }, .05);
+    tl.fromTo("#ti-b", { scale: .4, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: -3, duration: .35, ease: "back.out(3)" }, .3);
+    tl.to("#ti", { y: -30, opacity: 0, duration: .25, ease: "power2.in" }, 2.5);
+    window.__timelines["title"] = tl;
+  </script>
+</template>

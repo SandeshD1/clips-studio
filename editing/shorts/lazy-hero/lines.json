@@ -1,0 +1,137 @@
+[
+ {
+  "id": "n1",
+  "who": "narrator",
+  "sub": "Milo Alex se. Duniya ka sabse aalsi stickman.",
+  "text": "मिलो एलेक्स से। दुनिया का सबसे आलसी स्टिकमैन।",
+  "voice": "hf_alpha",
+  "speed": 1.0,
+  "lang": "hi"
+ },
+ {
+  "id": "n2",
+  "who": "narrator",
+  "sub": "Subah das baje uthta hai, gyarah baje naashta karta hai, aur kaam ke baare mein sochte hi thak jaata hai!",
+  "text": "सुबह दस बजे उठता है, ग्यारह बजे नाश्ता करता है, और काम के बारे में सोचते ही थक जाता है!",
+  "voice": "hf_alpha",
+  "speed": 1.0,
+  "lang": "hi"
+ },
+ {
+  "id": "a1",
+  "who": "alex",
+  "sub": "Chalna kyun, jab roll kar sakta hoon?",
+  "text": "चलना क्यों, जब रोल कर सकता हूँ?",
+  "voice": "hm_psi",
+  "speed": 1.05,
+  "lang": "hi"
+ },
+ {
+  "id": "n3",
+  "who": "narrator",
+  "sub": "Lekin ek din, achanak kuch ho gaya!",
+  "text": "लेकिन एक दिन, अचानक कुछ हो गया!",
+  "voice": "hf_alpha",
+  "speed": 1.0,
+  "lang": "hi"
+ },
+ {
+  "id": "l1",
+  "who": "little",
+  "sub": "Bachao! Bachao! Koi mere peeche pada hai!",
+  "text": "बचाओ! बचाओ! कोई मेरे पीछे पड़ा है!",
+  "voice": "hf_beta",
+  "speed": 1.1,
+  "lang": "hi"
+ },
+ {
+  "id": "a2",
+  "who": "alex",
+  "sub": "Sach mein? Meri life ki sabse best neend chal rahi thi!",
+  "text": "सच में? मेरी लाइफ़ की सबसे बेस्ट नींद चल रही थी!",
+  "voice": "hm_psi",
+  "speed": 1.05,
+  "lang": "hi"
+ },
+ {
+  "id": "n4",
+  "who": "narrator",
+  "sub": "Alex bhaagna chahta tha. Lekin jab usne chhote stickman ko rote dekha, kuch badal gaya.",
+  "text": "एलेक्स भागना चाहता था। लेकिन जब उसने छोटे स्टिकमैन को रोते देखा, कुछ बदल गया।",
+  "voice": "hf_alpha",
+  "speed": 1.0,
+  "lang": "hi"
+ },
+ {
+  "id": "a3",
+  "who": "alex",
+  "sub": "Apne se chhote ko koi pareshaan nahi karega!",
+  "text": "अपने से छोटे को कोई परेशान नहीं करेगा!",
+  "voice": "hm_psi",
+  "speed": 1.05,
+  "lang": "hi"
+ },
+ {
+  "id": "v1",
+  "who": "villain",
+  "sub": "Tu? Tu mujhe rokega?",
+  "text": "तू? तू मुझे रोकेगा?",
+  "voice": "hm_omega",
+  "speed": 0.9,
+  "lang": "hi"
+ },
+ {
+  "id": "a4",
+  "who": "alex",
+  "sub": "Sach bataun? Mujhe khud nahi pata!",
+  "text": "सच बताऊँ? मुझे ख़ुद नहीं पता!",
+  "voice": "hm_psi",
+  "speed": 1.05,
+  "lang": "hi"
+ },
+ {
+  "id": "v2",
+  "who": "villain",
+  "sub": "Ye kaise hua?!",
+  "text": "ये कैसे हुआ?!",
+  "voice": "hm_omega",
+  "speed": 0.9,
+  "lang": "hi"
+ },
+ {
+  "id": "a5",
+  "who": "alex",
+  "sub": "Pata nahi! Par kaam kar gaya!",
+  "text": "पता नहीं! पर काम कर गया!",
+  "voice": "hm_psi",
+  "speed": 1.05,
+  "lang": "hi"
+ },
+ {
+  "id": "l2",
+  "who": "little",
+  "sub": "Shukriya! Tum mere hero ho!",
+  "text": "शुक्रिया! तुम मेरे हीरो हो!",
+  "voice": "hf_beta",
+  "speed": 1.1,
+  "lang": "hi"
+ },
+ {
+  "id": "a6",
+  "who": "alex",
+  "sub": "Koi baat nahi! Ab main wapas sone jaaun?",
+  "text": "कोई बात नहीं! अब मैं वापस सोने जाऊँ?",
+  "voice": "hm_psi",
+  "speed": 1.05,
+  "lang": "hi"
+ },
+ {
+  "id": "n5",
+  "who": "narrator",
+  "sub": "Aur aise, duniya ka sabse aalsi stickman, shehar ka sabse bada hero ban gaya.",
+  "text": "और ऐसे, दुनिया का सबसे आलसी स्टिकमैन, शहर का सबसे बड़ा हीरो बन गया।",
+  "voice": "hf_alpha",
+  "speed": 1.0,
+  "lang": "hi"
+ }
+]
