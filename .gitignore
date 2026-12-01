@@ -287,3 +287,11 @@ _test_*.py
 /media.txt
 /seg.ts
 *.ts.tmp
+
+# AI editing toolkit (editing/): downloaded SFX/music and render output
+editing/assets/sfx/*.mp3
+editing/assets/sfx/*.wav
+editing/assets/sfx/*.ogg
+editing/assets/sfx/*.flac
+editing/hyperframes/.hyperframes/
+editing/hyperframes/renders/
