@@ -1,0 +1,17 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #end-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+    <canvas id="end-cv" width="1080" height="1920"></canvas>
+  </div>
+  <script>
+    const cv = document.getElementById("end-cv"), ctx = cv.getContext("2d");
+    const start = 78.48000000000002, o = { t: 0 };
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(o, { t: 0 }, { t: 5.6, duration: 5.6, ease: "none", onUpdate: () => window.Film.draw(ctx, start + o.t) }, 0);
+    window.Film.draw(ctx, start);
+    window.__timelines["end"] = tl;
+  </script>
+</template>

@@ -1,0 +1,19 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .card { position: absolute; left: 120px; width: 720px; text-align: center; font-family: "Archivo Black", sans-serif; }
+    #k1 { top: 700px; color: #ffffff; font-size: 64px; letter-spacing: .04em; text-shadow: 0 0 30px #38e8ff; }
+    #k2 { top: 900px; color: #ff2a3a; font-size: 40px; letter-spacing: .06em; text-shadow: 0 0 26px #ff2a3a; }
+  </style>
+  <div id="root" data-composition-id="cards" data-width="1080" data-height="1920">
+    <div id="k1" class="clip card" data-start="0.0" data-duration="5.6" data-track-index="1"><span id="k1a" style="display:inline-block">TO BE CONTINUED...</span></div>
+    <div id="k2" class="clip card" data-start="2.4000000000000057" data-duration="3.2" data-track-index="1"><span id="k2a" style="display:inline-block">SOMETHING BIGGER IS COMING.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#k1a", { opacity: 0, scale: 1.35, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 1.2, ease: "power3.out" }, 0.0);
+    tl.fromTo("#k2a", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .8, ease: "power2.out" }, 2.4000000000000057);
+    tl.fromTo("#k2a", { x: 0 }, { x: 6, duration: .05, yoyo: true, repeat: 5, ease: "none" }, 2.4000000000000057 + .9);
+    window.__timelines["cards"] = tl;
+  </script>
+</template>
