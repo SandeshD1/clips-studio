@@ -19,6 +19,16 @@ if ! have uv; then
 fi
 
 # --- FFmpeg ------------------------------------------------------------------
+# lemo-opuscar needs FFmpeg 7+ (6.x misreports audio length after loudnorm); Ubuntu 24.04 ships 6.1,
+# so on Linux x86_64 put the official static build in ~/.local/bin, ahead of the system copy.
+ffmajor() { ffmpeg -version 2>/dev/null | sed -n '1s/^ffmpeg version n\{0,1\}\([0-9]*\).*/\1/p'; }
+if have ffmpeg && [ "$(ffmajor)" -lt 7 ] 2>/dev/null && [ "$(uname -sm)" = "Linux x86_64" ]; then
+  say "upgrading ffmpeg $(ffmajor).x -> static 7+ in ~/.local/bin"
+  T=$(mktemp -d); U=https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+  (cd "$T" && curl -sSLO "$U" && curl -sSLO "$U.md5" && md5sum -c --quiet ./*.md5 && tar xf ./*.tar.xz \
+    && mkdir -p "$HOME/.local/bin" && install -m755 ffmpeg-*-static/ffmpeg ffmpeg-*-static/ffprobe "$HOME/.local/bin/")
+  rm -rf "$T"; export PATH="$HOME/.local/bin:$PATH"; hash -r
+fi
 if have ffmpeg && have ffprobe; then say "ffmpeg present: $(ffmpeg -version | head -1)"
 elif have apt-get; then say "installing ffmpeg"; $SUDO apt-get update -qq && $SUDO apt-get install -y -qq ffmpeg
 elif have brew; then say "installing ffmpeg"; brew install ffmpeg
@@ -64,5 +74,13 @@ else say "installing remotion deps"; (cd remotion && npm ci --no-audit --no-fund
 # The project's npm scripts pin the CLI version and fetch it via npx.
 (cd hyperframes && npx --yes "$(node -p 'require("./package.json").scripts.check.split(" ")[2]')" --version >/dev/null) \
   && say "hyperframes CLI ready"
+
+# --- lemo-opuscar film styles (Claude Code plugin from the SandeshD1 fork) ------
+if have claude && ! claude plugin list 2>/dev/null | grep -q 'lemo-opuscar@lemolab'; then
+  say "installing lemo-opuscar plugin"
+  claude plugin marketplace add SandeshD1/lemo-opuscar && claude plugin install lemo-opuscar@lemolab
+fi
+LS=$(ls -d "$HOME"/.claude/plugins/cache/lemolab/lemo-opuscar/*/skills/lemo-opuscar/scripts/setup.sh 2>/dev/null | tail -1)
+[ -n "$LS" ] && LEMO_OPUSCAR_REPO=https://github.com/SandeshD1/lemo-opuscar.git sh "$LS" deps voice | tail -2
 
 say "done - run: bash editing/verify.sh"

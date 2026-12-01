@@ -5,12 +5,13 @@ from the terminal.
 
 | Tool | What it's for | How it's installed |
 |---|---|---|
-| FFmpeg | cutting, encoding, mixing, burning captions | system package (`apt`/`brew`) |
+| FFmpeg 7+ | cutting, encoding, mixing, burning captions | system package; on Ubuntu the static build in `~/.local/bin` (lemo-opuscar needs 7+) |
 | yt-dlp | downloading source videos/audio | `uv tool install "yt-dlp[default]"` |
 | Whisper | transcripts and captions (SRT/VTT/JSON) | `uv tool install openai-whisper` (CLI) + `faster-whisper` (Python, word timestamps; what the app uses) |
 | Remotion | React-based video compositions (`editing/remotion`) | `npx create-video@latest --blank` |
 | HyperFrames | HTML/GSAP-based video compositions (`editing/hyperframes`) | `npx hyperframes init` |
 | Piper TTS | offline AI voiceover (`editing/voices/`) | `pip install piper-tts`; voice `en_US-bryce-medium` |
+| lemo-opuscar | 99 code-rendered film styles (Claude Code plugin, your fork) | `claude plugin install lemo-opuscar@lemolab`; library in `~/lemo-opuscar` |
 | `tools/sfx.py` | search and download free SFX and music | stdlib Python, no install |
 
 ## Setup and check
