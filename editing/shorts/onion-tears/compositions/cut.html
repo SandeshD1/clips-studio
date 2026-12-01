@@ -1,0 +1,78 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cut-stage { position: absolute; left: 190px; top: 340px; width: 700px; height: 700px; }
+  </style>
+  <div id="root" data-composition-id="cut" data-width="1080" data-height="1920">
+    <div id="cut-stage" class="clip" data-start="0" data-duration="2.39" data-track-index="1" data-layout-allow-overflow>
+      <svg viewBox="0 0 700 700" width="700" height="700">
+        <defs>
+          <clipPath id="cut-left"><rect x="0" y="0" width="350" height="700" /></clipPath>
+          <clipPath id="cut-right"><rect x="350" y="0" width="350" height="700" /></clipPath>
+          <g id="cut-onion-shape">
+            <path d="M350 150 C 382 208, 495 250, 495 372 C 495 464, 422 504, 350 504 C 278 504, 205 464, 205 372 C 205 250, 318 208, 350 150 Z" fill="#c4579c" />
+            <path d="M350 160 C 372 220, 440 270, 440 372 C 440 460, 395 498, 350 500 M350 160 C 328 220, 260 270, 260 372 C 260 460, 305 498, 350 500" fill="none" stroke="#e58cc4" stroke-width="7" />
+            <path d="M350 150 C 346 120, 356 100, 376 86" fill="none" stroke="#7fc95b" stroke-width="12" stroke-linecap="round" />
+          </g>
+        </defs>
+        <g id="cut-onion">
+          <g id="cut-half-l" clip-path="url(#cut-left)"><use href="#cut-onion-shape" /></g>
+          <g id="cut-half-r" clip-path="url(#cut-right)"><use href="#cut-onion-shape" /></g>
+        </g>
+        <g id="cut-knife">
+          <rect x="338" y="-40" width="24" height="90" rx="8" fill="#6b3d1f" />
+          <path d="M340 50 L 360 50 L 362 330 L 350 360 L 338 330 Z" fill="#dfe6ee" />
+          <path d="M350 50 L 360 50 L 362 330 L 350 360 Z" fill="#b8c3cf" />
+        </g>
+        <g id="cut-cells"></g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    // Deterministic cell grid (hexagons) with two kinds of contents.
+    const NS = "http://www.w3.org/2000/svg";
+    const cells = document.getElementById("cut-cells");
+    const R = 62, W = Math.sqrt(3) * R;
+    let n = 0;
+    for (let row = 0; row < 5; row++) {
+      for (let col = 0; col < 4; col++) {
+        const cx = 164 + col * W + (row % 2) * W / 2, cy = 164 + row * R * 1.5;
+        const g = document.createElementNS(NS, "g");
+        g.setAttribute("class", "cut-cell");
+        g.setAttribute("data-cx", cx); g.setAttribute("data-cy", cy);
+        const pts = [...Array(6)].map((_, i) => {
+          const a = Math.PI / 6 + i * Math.PI / 3;
+          return `${(cx + (R - 4) * Math.cos(a)).toFixed(1)},${(cy + (R - 4) * Math.sin(a)).toFixed(1)}`;
+        }).join(" ");
+        const hex = document.createElementNS(NS, "polygon");
+        hex.setAttribute("points", pts);
+        hex.setAttribute("fill", "#f3c7e3"); hex.setAttribute("stroke", "#c4579c"); hex.setAttribute("stroke-width", "6");
+        g.appendChild(hex);
+        [["#ffd23f", -16, -10], ["#7fe0a0", 16, 12]].forEach(([c, dx, dy], k) => {
+          const d = document.createElementNS(NS, "circle");
+          d.setAttribute("cx", cx + dx); d.setAttribute("cy", cy + dy); d.setAttribute("r", 11);
+          d.setAttribute("fill", c); d.setAttribute("class", "cut-dot cut-dot-" + k);
+          g.appendChild(d);
+        });
+        cells.appendChild(g);
+        n++;
+      }
+    }
+    const tl = gsap.timeline({ paused: true });
+    // Knife drops and slices (lands 0.15 = VO "Cutting")
+    tl.fromTo("#cut-knife", { y: -420 }, { y: 120, duration: 0.15, ease: "power3.in" }, 0);
+    tl.to("#cut-knife", { y: -500, duration: 0.3, ease: "power2.in" }, 0.63);
+    tl.fromTo("#cut-half-l", { x: 0, rotation: 0 }, { x: -50, rotation: -8, svgOrigin: "350 500", duration: 0.35, ease: "back.out(2)" }, 0.38);
+    tl.fromTo("#cut-half-r", { x: 0, rotation: 0 }, { x: 50, rotation: 8, svgOrigin: "350 500", duration: 0.35, ease: "back.out(2)" }, 0.38);
+    // Zoom into the cut surface: onion out, cells in
+    tl.to("#cut-onion", { scale: 3.2, opacity: 0, svgOrigin: "350 380", duration: 0.35, ease: "power2.in" }, 1.13);
+    tl.fromTo("#cut-cells", { scale: 0.6, opacity: 0, svgOrigin: "350 350" }, { scale: 1, opacity: 1, svgOrigin: "350 350", duration: 0.35, ease: "power2.out" }, 1.28);
+    // Cells burst on VO "cells" (local 1.25); contents spill
+    tl.to(".cut-cell polygon", { attr: { "stroke-dasharray": "18 14" }, fill: "#e9a6cf", duration: 0.08 }, 1.71);
+    gsap.utils.toArray(".cut-dot").forEach((d, i) => {
+      const a = (i * 137.5) * Math.PI / 180, r = 24 + (i % 5) * 7;
+      tl.to(d, { x: Math.cos(a) * r, y: Math.sin(a) * r, duration: 0.45, ease: "power3.out" }, 1.71);
+    });
+    window.__timelines["cut"] = tl;
+  </script>
+</template>

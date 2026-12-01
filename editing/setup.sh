@@ -49,6 +49,12 @@ if python3 -c 'import faster_whisper, av; assert int(av.__version__.split(".")[0
   say "faster-whisper present"
 else say "installing faster-whisper"; python3 -m pip install -q "faster-whisper>=1.2.1,<2" "av<19"; fi
 
+# --- Piper TTS (voiceover). Default voice: bryce (public-domain data, OK commercially).
+# Many Piper voices (ryan, hfc_*, Hindi pratham/priyamvada) are CC BY-NC-SA: not for monetized videos.
+if python3 -c 'import piper' 2>/dev/null; then say "piper present"
+else say "installing piper-tts"; python3 -m pip install -q "piper-tts>=1.5.0,<2"; fi
+[ -f voices/en_US-bryce-medium.onnx ] || python3 -m piper.download_voices --data-dir voices en_US-bryce-medium
+
 # --- Remotion ----------------------------------------------------------------
 if [ -d remotion/node_modules/remotion ]; then say "remotion deps present"
 else say "installing remotion deps"; (cd remotion && npm ci --no-audit --no-fund); fi

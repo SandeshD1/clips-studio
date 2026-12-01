@@ -1,0 +1,84 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #eye-sci {
+      position: absolute; left: 190px; width: 700px; top: 300px; text-align: center;
+      font-family: "IBM Plex Mono", monospace; font-size: 32px; color: #e8f9c9;
+    }
+    #eye-stage { position: absolute; left: 190px; top: 330px; width: 700px; height: 720px; }
+  </style>
+  <div id="root" data-composition-id="eye" data-width="1080" data-height="1920">
+    <div id="eye-sci" class="clip" data-start="0" data-duration="2.36" data-track-index="2"><span id="eye-sci-in">gas: syn-propanethial-S-oxide</span></div>
+    <div id="eye-stage" class="clip" data-start="0" data-duration="6.49" data-track-index="1" data-layout-allow-overflow>
+      <svg viewBox="0 0 700 720" width="700" height="720" overflow="visible">
+        <defs>
+          <clipPath id="eye-clip"><ellipse cx="350" cy="260" rx="270" ry="160" /></clipPath>
+        </defs>
+        <g id="eye-nerves" stroke="#ffd23f" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0">
+          <path d="M60 150 L 95 185 L 70 205 L 110 240" />
+          <path d="M640 150 L 605 185 L 630 205 L 590 240" />
+          <path d="M120 60 L 150 105 L 125 115 L 160 150" />
+          <path d="M580 60 L 550 105 L 575 115 L 540 150" />
+        </g>
+        <g id="eye-ball">
+          <ellipse cx="350" cy="260" rx="270" ry="160" fill="#fff" stroke="#2b1840" stroke-width="10" />
+          <g clip-path="url(#eye-clip)">
+            <g id="eye-veins" stroke="#ff5c7a" stroke-width="5" fill="none" stroke-linecap="round" opacity="0">
+              <path d="M90 230 Q 140 250 170 225 M95 300 Q 150 290 180 310 M610 230 Q 560 250 530 225 M605 300 Q 550 290 520 310" />
+            </g>
+            <g id="eye-iris">
+              <circle cx="350" cy="260" r="105" fill="#5a8dee" />
+              <circle cx="350" cy="260" r="52" fill="#1b1030" />
+              <circle cx="380" cy="230" r="18" fill="#fff" />
+            </g>
+            <rect id="eye-lid" x="60" y="80" width="580" height="190" fill="#c4579c" />
+          </g>
+        </g>
+        <g id="eye-tears" fill="#5ec8ff">
+          <path class="eye-tear" d="M110 300 C 98 322, 96 336, 110 344 C 124 336, 122 322, 110 300 Z" />
+          <path class="eye-tear" d="M590 300 C 578 322, 576 336, 590 344 C 604 336, 602 322, 590 300 Z" />
+          <path class="eye-tear" d="M140 330 C 128 352, 126 366, 140 374 C 154 366, 152 352, 140 330 Z" />
+          <path class="eye-tear" d="M560 330 C 548 352, 546 366, 560 374 C 574 366, 572 352, 560 330 Z" />
+          <path class="eye-tear" d="M120 320 C 108 342, 106 356, 120 364 C 134 356, 132 342, 120 320 Z" />
+          <path class="eye-tear" d="M580 320 C 568 342, 566 356, 580 364 C 594 356, 592 342, 580 320 Z" />
+        </g>
+        <g id="eye-gas" fill="#c9f27a"></g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    const NS = "http://www.w3.org/2000/svg";
+    let s = 7; const rnd = () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296);
+    const gas = document.getElementById("eye-gas"), puffs = [];
+    for (let i = 0; i < 10; i++) {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", 170 + i * 40 + rnd() * 20); c.setAttribute("cy", 700 + rnd() * 60);
+      c.setAttribute("r", 22 + rnd() * 14); c.setAttribute("opacity", "0.8");
+      gas.appendChild(c); puffs.push(c);
+    }
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#eye-sci-in", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0);
+    tl.to("#eye-sci-in", { opacity: 0, duration: 0.15 }, 2.02);
+    // Eye opens
+    tl.fromTo("#eye-lid", { scaleY: 1, svgOrigin: "350 80" }, { scaleY: 0, svgOrigin: "350 80", duration: 0.25, ease: "power2.out" }, 0.06);
+    // Gas drifts up into the eye by VO "eyes" (local 1.46)
+    puffs.forEach((p, i) => tl.fromTo(p, { y: 0, x: 0 }, { y: -(330 + rnd() * 120), x: (i % 2 ? 1 : -1) * rnd() * 40, duration: 1.4, ease: "sine.out" }, 0.06 + i * 0.03));
+    tl.fromTo("#eye-iris", { x: 0, y: 0 }, { x: 0, y: 40, duration: 0.4, ease: "power2.out" }, 0.36);
+    // Nerves fire on VO "irritates the nerves" (local 1.82-2.42)
+    tl.fromTo("#eye-nerves", { opacity: 0 }, { opacity: 1, duration: 0.06, yoyo: true, repeat: 7 }, 2.51);
+    tl.set("#eye-nerves", { opacity: 1 }, 3.12);
+    tl.fromTo("#eye-veins", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.61);
+    tl.to("#eye-lid", { scaleY: 0.55, svgOrigin: "350 80", duration: 0.15, ease: "power2.in" }, 2.68);
+    tl.fromTo("#eye-ball", { x: 0 }, { x: 10, duration: 0.05, yoyo: true, repeat: 9, ease: "none" }, 2.68);
+    tl.to("#eye-nerves", { opacity: 0, duration: 0.2 }, 3.92);
+    // Tears flush the gas: start on "flush" (3.44), flood on "tears" (4.24)
+    gsap.utils.toArray(".eye-tear").forEach((t, i) => {
+      const at = 4.63 + i * 0.13;
+      tl.fromTo(t, { y: 0, opacity: 1, scale: 0.6, transformOrigin: "50% 0%" }, { y: 360, scale: 1.2, opacity: 1, duration: 0.6, ease: "power2.in" }, at);
+    });
+    tl.to(puffs, { y: "+=200", opacity: 0, duration: 0.5, stagger: 0.03, ease: "power2.in" }, 5.31);
+    tl.to("#eye-veins", { opacity: 0, duration: 0.4 }, 5.66);
+    tl.to("#eye-lid", { scaleY: 0.2, svgOrigin: "350 80", duration: 0.3 }, 5.79);
+    window.__timelines["eye"] = tl;
+  </script>
+</template>

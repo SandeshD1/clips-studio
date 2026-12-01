@@ -1,0 +1,91 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #fix-title {
+      position: absolute; left: 190px; width: 700px; top: 320px; height: 120px; text-align: center;
+      font-family: "Archivo Black", sans-serif; font-size: 96px; color: #fff;
+    }
+    #fix-q, #fix-a { position: absolute; left: 0; width: 700px; top: 0; }
+    #fix-a { color: var(--accent, #ffd23f); font-size: 80px; top: 10px; }
+    #fix-stage { position: absolute; left: 190px; top: 450px; width: 700px; height: 560px; }
+    #fix-chip {
+      position: absolute; left: 190px; width: 700px; top: 960px; text-align: center;
+      font-family: "Archivo Black", sans-serif; font-size: 44px; color: #2b1840;
+    }
+    #fix-chip span { background: #8fd8ff; padding: 8px 22px; border-radius: 14px; display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="fix" data-width="1080" data-height="1920">
+    <div id="fix-title" class="clip" data-start="0" data-duration="6.21" data-track-index="2" data-layout-allow-overlap>
+      <div id="fix-q">THE FIX?</div>
+      <div id="fix-a">CHILL IT FIRST</div>
+    </div>
+    <div id="fix-stage" class="clip" data-start="0" data-duration="6.21" data-track-index="1" data-layout-allow-overflow>
+      <svg viewBox="0 0 700 560" width="700" height="560" overflow="visible">
+        <g id="fix-cube">
+          <rect x="140" y="60" width="380" height="430" rx="46" fill="#8fd8ff" opacity="0.35" stroke="#d8f3ff" stroke-width="8" />
+          <path d="M180 110 L 240 110 M180 140 L 210 140" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity="0.8" />
+        </g>
+        <g id="fix-onion">
+          <path d="M330 120 C 360 172, 460 210, 460 316 C 460 396, 396 432, 330 432 C 264 432, 200 396, 200 316 C 200 210, 300 172, 330 120 Z" fill="#c4579c" />
+          <path d="M330 128 C 350 184, 410 226, 410 316 C 410 392, 370 426, 330 428 M330 128 C 310 184, 250 226, 250 316 C 250 392, 290 426, 330 428" fill="none" stroke="#e58cc4" stroke-width="6" />
+          <path d="M330 120 C 326 92, 336 74, 354 62" fill="none" stroke="#7fc95b" stroke-width="11" stroke-linecap="round" />
+          <circle cx="300" cy="300" r="13" fill="#2b1840" /><circle cx="360" cy="300" r="13" fill="#2b1840" />
+          <circle cx="304" cy="296" r="4" fill="#fff" /><circle cx="364" cy="296" r="4" fill="#fff" />
+          <path id="fix-frown" d="M310 362 Q 330 348 350 362" fill="none" stroke="#2b1840" stroke-width="7" stroke-linecap="round" />
+          <path id="fix-smile" d="M305 350 Q 330 378 355 350" fill="none" stroke="#2b1840" stroke-width="7" stroke-linecap="round" opacity="0" />
+        </g>
+        <g id="fix-gas" fill="#c9f27a"></g>
+        <g id="fix-thermo">
+          <rect x="580" y="110" width="44" height="300" rx="22" fill="#fff" stroke="#2b1840" stroke-width="6" />
+          <circle cx="602" cy="430" r="40" fill="#ff5c7a" stroke="#2b1840" stroke-width="6" />
+          <rect id="fix-mercury" x="590" y="140" width="24" height="280" rx="12" fill="#ff5c7a" />
+        </g>
+        <g id="fix-snow" fill="#fff"></g>
+      </svg>
+    </div>
+    <div id="fix-chip" class="clip" data-start="2.64" data-duration="3.57" data-track-index="3"><span id="fix-chip-text">COLD = LESS GAS</span></div>
+  </div>
+  <script>
+    const NS = "http://www.w3.org/2000/svg";
+    let s = 99; const rnd = () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296);
+    const snow = document.getElementById("fix-snow"), flakes = [];
+    for (let i = 0; i < 22; i++) {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", rnd() * 700); c.setAttribute("cy", -40 - rnd() * 200); c.setAttribute("r", 5 + rnd() * 7);
+      snow.appendChild(c); flakes.push(c);
+    }
+    const gas = document.getElementById("fix-gas"), puffs = [];
+    for (let i = 0; i < 6; i++) {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", 260 + i * 28); c.setAttribute("cy", 150); c.setAttribute("r", 16 + rnd() * 8); c.setAttribute("opacity", "0");
+      gas.appendChild(c); puffs.push(c);
+    }
+    const tl = gsap.timeline({ paused: true });
+    // "The fix?" (local 0.09)
+    tl.fromTo("#fix-q", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(3)" }, 0.06);
+    tl.set("#fix-a", { opacity: 0 }, 0);
+    tl.fromTo("#fix-onion", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 0.11);
+    tl.set("#fix-cube", { opacity: 0 }, 0);
+    tl.set("#fix-thermo", { opacity: 0 }, 0);
+    // Gas still puffing off the warm onion
+    puffs.forEach((p, i) => tl.fromTo(p, { opacity: 0.8, y: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 0, y: -160, scale: 1.3, duration: 0.7, ease: "power1.out" }, 0.33 + i * 0.12));
+    // "Chill the onion first" (local 1.17): ice cube, snow, title swap
+    tl.to("#fix-q", { y: -30, opacity: 0, duration: 0.15 }, 1.15);
+    tl.fromTo("#fix-a", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(3)" }, 1.22);
+    tl.fromTo("#fix-cube", { scale: 1.3, opacity: 0, svgOrigin: "330 275" }, { scale: 1, opacity: 1, svgOrigin: "330 275", duration: 0.25, ease: "power3.out" }, 1.22);
+    tl.to("#fix-onion", { scaleY: 0.92, scaleX: 1.05, svgOrigin: "330 432", duration: 0.12, yoyo: true, repeat: 1 }, 1.31);
+    tl.set(flakes, { opacity: 0 }, 0);
+    tl.set(flakes, { opacity: 1 }, 1.22);
+    flakes.forEach((f, i) => tl.fromTo(f, { y: 0 }, { y: 760 + rnd() * 100, duration: 3.6 + rnd(), ease: "none" }, 1.22 + (i % 6) * 0.08));
+    // "Cold slows the whole reaction down" (local 2.47): thermometer drops, gas barely moves
+    tl.fromTo("#fix-thermo", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, ease: "power2.out" }, 2.49);
+    tl.fromTo("#fix-mercury", { scaleY: 1, svgOrigin: "602 420" }, { scaleY: 0.25, svgOrigin: "602 420", duration: 1.2, ease: "power2.inOut" }, 2.71);
+    puffs.slice(0, 3).forEach((p, i) => tl.fromTo(p, { opacity: 0.5, y: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 0, y: -40, scale: 0.6, duration: 1.4, ease: "sine.out" }, 2.89 + i * 0.3));
+    tl.fromTo("#fix-chip-text", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(3)" }, 2.66);
+    // Happy onion end card
+    tl.to("#fix-frown", { opacity: 0, duration: 0.1 }, 4.97);
+    tl.to("#fix-smile", { opacity: 1, duration: 0.1 }, 4.97);
+    tl.to("#fix-onion", { y: -16, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }, 4.97);
+    window.__timelines["fix"] = tl;
+  </script>
+</template>

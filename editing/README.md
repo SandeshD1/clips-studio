@@ -10,6 +10,7 @@ from the terminal.
 | Whisper | transcripts and captions (SRT/VTT/JSON) | `uv tool install openai-whisper` (CLI) + `faster-whisper` (Python, word timestamps; what the app uses) |
 | Remotion | React-based video compositions (`editing/remotion`) | `npx create-video@latest --blank` |
 | HyperFrames | HTML/GSAP-based video compositions (`editing/hyperframes`) | `npx hyperframes init` |
+| Piper TTS | offline AI voiceover (`editing/voices/`) | `pip install piper-tts`; voice `en_US-bryce-medium` |
 | `tools/sfx.py` | search and download free SFX and music | stdlib Python, no install |
 
 ## Setup and check
@@ -83,6 +84,8 @@ key at <https://freesound.org/apiv2/apply> and run
 `FREESOUND_API_KEY=... python3 editing/tools/sfx.py search glitch --source freesound`.
 
 ## Notes
+
+- **Voice licences:** check a Piper voice's MODEL_CARD before monetizing. `bryce`, `john` (public domain) and `joe` (CC0) are fine; `ryan`, `hfc_*`, `lessac` and the Hindi `pratham`/`priyamvada` voices are non-commercial or restricted. A sample Short lives in `shorts/onion-tears/`.
 
 - **YouTube in cloud containers:** extraction works, but YouTube often returns
   403 on the media itself to datacenter IPs. On your own PC this is normally

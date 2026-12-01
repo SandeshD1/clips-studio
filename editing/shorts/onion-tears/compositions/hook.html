@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-title {
+      position: absolute; left: 120px; width: 768px; top: 320px;
+      text-align: center; color: #fff; font-family: "Archivo Black", sans-serif;
+      font-size: 84px; line-height: 1.04; letter-spacing: -0.01em;
+    }
+    #hook-title .hl { color: var(--accent, #ffd23f); }
+    #hook-onion { position: absolute; left: 294px; top: 600px; width: 420px; height: 460px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <h1 id="hook-title" class="clip" data-start="0" data-duration="1.9" data-track-index="1">
+      <span id="hook-l1">WHY DO ONIONS</span><br /><span id="hook-l2">MAKE YOU <span class="hl">CRY?</span></span>
+    </h1>
+    <div id="hook-onion" class="clip" data-start="0" data-duration="1.9" data-track-index="2">
+      <svg id="hook-svg" viewBox="0 0 400 440" width="420" height="460">
+        <g id="hook-bulb">
+          <path d="M200 70 C 232 128, 345 170, 345 292 C 345 384, 272 424, 200 424 C 128 424, 55 384, 55 292 C 55 170, 168 128, 200 70 Z" fill="#c4579c" />
+          <path d="M200 78 C 222 140, 290 190, 290 292 C 290 380, 245 418, 200 420" fill="none" stroke="#e58cc4" stroke-width="7" stroke-linecap="round" />
+          <path d="M200 78 C 178 140, 110 190, 110 292 C 110 380, 155 418, 200 420" fill="none" stroke="#e58cc4" stroke-width="7" stroke-linecap="round" />
+          <path d="M200 70 C 196 40, 206 20, 226 6" fill="none" stroke="#7fc95b" stroke-width="12" stroke-linecap="round" />
+          <path d="M185 424 l -8 14 M200 426 l 0 14 M215 424 l 8 14" stroke="#e9d8b4" stroke-width="5" stroke-linecap="round" />
+          <circle cx="165" cy="280" r="15" fill="#2b1840" />
+          <circle cx="235" cy="280" r="15" fill="#2b1840" />
+          <circle cx="170" cy="275" r="5" fill="#fff" />
+          <circle cx="240" cy="275" r="5" fill="#fff" />
+          <path d="M140 262 L 182 246 M260 262 L 218 246" stroke="#2b1840" stroke-width="7" stroke-linecap="round" />
+          <path d="M178 345 Q 200 328 222 345" fill="none" stroke="#2b1840" stroke-width="8" stroke-linecap="round" />
+        </g>
+        <path id="hook-tear" d="M160 300 C 150 318, 148 330, 160 336 C 172 330, 170 318, 160 300 Z" fill="#5ec8ff" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 already shows title + onion (thumbnail); motion adds life.
+    tl.fromTo("#hook-l1", { y: 0 }, { y: -6, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0);
+    tl.fromTo("#hook-bulb", { scale: 1, svgOrigin: "200 424" }, { scaleY: 0.94, scaleX: 1.04, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 3, svgOrigin: "200 424" }, 0.15);
+    tl.fromTo("#hook-tear", { y: 0, opacity: 1 }, { y: 90, opacity: 0, duration: 0.9, ease: "power2.in" }, 0.35);
+    tl.fromTo(".hl", { scale: 1 }, { scale: 1.12, duration: 0.2, ease: "back.out(3)", yoyo: true, repeat: 1 }, 0.9);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

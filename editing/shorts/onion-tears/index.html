@@ -1,0 +1,59 @@
+<!doctype html>
+<html
+  lang="en"
+  data-resolution="portrait"
+  data-composition-variables='[{"id":"bg-top","type":"color","label":"Background top","default":"#2b1840"},{"id":"bg-bottom","type":"color","label":"Background bottom","default":"#5a2a6e"},{"id":"accent","type":"color","label":"Accent","default":"#ffd23f"}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg-top: #2b1840;
+        --bg-bottom: #5a2a6e;
+        --accent: #ffd23f;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg-top); }
+      #root { width: 100%; height: 100%; position: relative; font-family: "Archivo Black", sans-serif; }
+      #bg {
+        position: absolute; inset: 0;
+        background: radial-gradient(120% 70% at 50% 40%, var(--bg-bottom) 0%, var(--bg-top) 70%);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="22.81" data-width="1080" data-height="1920">
+      <div id="bg"></div>
+
+      <!-- Scenes: one lane, back to back, each starts on the VO word that names it -->
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html"
+        data-start="0" data-duration="1.9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cut" data-composition-id="cut" data-composition-src="compositions/cut.html"
+        data-start="1.9" data-duration="2.39" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="mix" data-composition-id="mix" data-composition-src="compositions/mix.html"
+        data-start="4.3" data-duration="5.81" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="eye" data-composition-id="eye" data-composition-src="compositions/eye.html"
+        data-start="10.11" data-duration="6.49" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="fix" data-composition-id="fix" data-composition-src="compositions/fix.html"
+        data-start="16.6" data-duration="6.21" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- Word-synced captions (generated from words.json by build_captions.py) -->
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"
+        data-start="0" data-duration="22.81" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+
+      <!-- Voice (Piper en_US-bryce-medium, public domain), music bed, effects -->
+      <audio id="vo" class="clip" src="assets/vo.wav" data-start="0" data-duration="21.77" data-track-index="5" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/music/bed.mp3" data-start="0" data-duration="22.81" data-track-index="6" data-volume="0.14" data-fade-out="1.2"></audio>
+      <audio id="sfx-slice" class="clip" src="assets/sfx/whoosh.mp3" data-start="2.16" data-duration="0.57" data-track-index="7" data-volume="0.55"></audio>
+      <audio id="sfx-burst" class="clip" src="assets/sfx/pop.mp3" data-start="3.53" data-duration="0.5" data-track-index="7" data-volume="0.7"></audio>
+      <audio id="sfx-mix" class="clip" src="assets/sfx/pop.mp3" data-start="6.63" data-duration="0.5" data-track-index="7" data-volume="0.9"></audio>
+      <audio id="sfx-gas" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="8.97" data-media-start="1.9" data-duration="1.6" data-track-index="7" data-volume="0.35"></audio>
+      <audio id="sfx-chill" class="clip" src="assets/sfx/sparkle.mp3" data-start="17.88" data-duration="1.8" data-track-index="7" data-volume="0.4"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

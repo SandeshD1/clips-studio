@@ -295,3 +295,7 @@ editing/assets/sfx/*.ogg
 editing/assets/sfx/*.flac
 editing/hyperframes/.hyperframes/
 editing/hyperframes/renders/
+editing/voices/
+editing/shorts/*/assets/
+editing/shorts/*/renders/
+editing/shorts/*/.hyperframes/

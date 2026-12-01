@@ -1,0 +1,88 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #mix-labels {
+      position: absolute; left: 190px; width: 700px; top: 380px; height: 70px;
+      font-family: "Archivo Black", sans-serif; font-size: 40px; color: #fff;
+    }
+    #mix-lab-a { position: absolute; left: 0; width: 340px; text-align: center; color: #ffd23f; }
+    #mix-lab-b { position: absolute; left: 360px; width: 340px; text-align: center; color: #7fe0a0; }
+    #mix-stage { position: absolute; left: 190px; top: 460px; width: 700px; height: 440px; }
+    #mix-gas-label {
+      position: absolute; left: 190px; width: 700px; top: 330px; text-align: center;
+      font-family: "Archivo Black", sans-serif; color: #c9f27a;
+    }
+    #mix-gas-big { font-size: 76px; display: block; }
+  </style>
+  <div id="root" data-composition-id="mix" data-width="1080" data-height="1920">
+    <div id="mix-labels" class="clip" data-start="0" data-duration="5.03" data-track-index="2">
+      <div id="mix-lab-a">SULFUR STUFF</div>
+      <div id="mix-lab-b">ENZYME</div>
+    </div>
+    <div id="mix-stage" class="clip" data-start="0" data-duration="5.81" data-track-index="1" data-layout-allow-overflow>
+      <svg viewBox="0 0 700 440" width="700" height="440" overflow="visible">
+        <rect id="mix-box" x="10" y="10" width="680" height="420" rx="40" fill="#3a2150" stroke="#e58cc4" stroke-width="8" />
+        <g id="mix-wall">
+          <rect id="mix-wall-top" x="342" y="14" width="16" height="206" fill="#e58cc4" />
+          <rect id="mix-wall-bot" x="342" y="220" width="16" height="206" fill="#e58cc4" />
+        </g>
+        <g id="mix-dots"></g>
+        <g id="mix-gas"></g>
+      </svg>
+    </div>
+    <div id="mix-gas-label" class="clip" data-start="5.15" data-duration="0.66" data-track-index="3">
+      <span id="mix-gas-big">GAS!</span>
+    </div>
+  </div>
+  <script>
+    const NS = "http://www.w3.org/2000/svg";
+    // Seeded PRNG keeps every render identical.
+    let s = 42; const rnd = () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296);
+    const dots = document.getElementById("mix-dots"), gas = document.getElementById("mix-gas");
+    const sulfur = [], enzymes = [];
+    for (let i = 0; i < 12; i++) {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", 60 + rnd() * 240); c.setAttribute("cy", 60 + rnd() * 320); c.setAttribute("r", 18);
+      c.setAttribute("fill", "#ffd23f"); dots.appendChild(c); sulfur.push(c);
+    }
+    for (let i = 0; i < 6; i++) {
+      const g = document.createElementNS(NS, "g");
+      const x = 420 + rnd() * 220, y = 70 + rnd() * 300;
+      g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+      const inner = document.createElementNS(NS, "g");
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", "M0 0 L 30 -18 A 35 35 0 1 0 30 18 Z"); p.setAttribute("fill", "#7fe0a0");
+      inner.appendChild(p); g.appendChild(inner); dots.appendChild(g); enzymes.push(inner);
+    }
+    const puffs = [];
+    for (let i = 0; i < 9; i++) {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", 120 + i * 58); c.setAttribute("cy", 260 + rnd() * 120); c.setAttribute("r", 30 + rnd() * 16);
+      c.setAttribute("fill", "#c9f27a"); c.setAttribute("opacity", "0"); gas.appendChild(c); puffs.push(c);
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#mix-stage svg", { scale: 0.85, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.3, ease: "power2.out" }, 0);
+    tl.fromTo("#mix-labels", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power2.out" }, 0.1);
+    // Idle jiggle while kept apart
+    sulfur.concat(enzymes).forEach((d, i) => tl.fromTo(d, { y: 0 }, { y: (i % 2 ? 6 : -6), duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0.21 + (i % 4) * 0.05));
+    // Wall breaks on VO "mix" (local 2.02)
+    tl.to("#mix-wall-top", { y: -60, rotation: -25, svgOrigin: "350 14", opacity: 0, duration: 0.3, ease: "power3.out" }, 2.42);
+    tl.to("#mix-wall-bot", { y: 60, rotation: 25, svgOrigin: "350 426", opacity: 0, duration: 0.3, ease: "power3.out" }, 2.42);
+    tl.fromTo("#mix-box", { scale: 1, svgOrigin: "350 220" }, { scale: 1.04, svgOrigin: "350 220", duration: 0.1, yoyo: true, repeat: 1 }, 2.42);
+    sulfur.forEach((d) => tl.to(d, { x: rnd() * 300 - 40, y: rnd() * 60 - 30, duration: 0.8, ease: "power2.inOut" }, 2.48));
+    enzymes.forEach((d) => tl.to(d, { x: -(rnd() * 300 + 20), duration: 0.8, ease: "power2.inOut" }, 2.48));
+    // Enzymes chomp on VO "enzyme" (local 2.92)
+    enzymes.forEach((d, i) => tl.fromTo(d, { scaleX: 1, transformOrigin: "50% 50%" }, { scaleX: 0.7, duration: 0.12, yoyo: true, repeat: 5, ease: "power1.inOut" }, 3.4 + i * 0.04));
+    tl.to(sulfur, { scale: 0.4, fill: "#c9f27a", transformOrigin: "50% 50%", duration: 0.5, stagger: 0.06, ease: "power2.in" }, 3.69);
+    // Becomes gas on VO "gas" (local 4.34): puffs rise out of the box
+    tl.to(sulfur, { opacity: 0, duration: 0.2 }, 5.02);
+    puffs.forEach((p, i) => {
+      tl.fromTo(p, { opacity: 0, y: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 0.85, scale: 1, duration: 0.25, ease: "power2.out" }, 4.91 + i * 0.03);
+      tl.to(p, { y: -420 - i * 15, duration: 0.6, ease: "power1.in" }, 5.15 + i * 0.03);
+    });
+    tl.to("#mix-labels", { opacity: 0, duration: 0.15 }, 4.8);
+    tl.fromTo("#mix-gas-big", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(3)" }, 5.18);
+    window.__timelines["mix"] = tl;
+  </script>
+</template>
