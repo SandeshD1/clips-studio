@@ -1,0 +1,164 @@
+[
+ {
+  "id": "n1",
+  "who": "narrator",
+  "sub": "The year is 2099. Technology has advanced beyond human imagination.",
+  "text": "The year is twenty ninety-nine. Technology has advanced beyond human imagination.",
+  "voice": "am_onyx",
+  "speed": 0.88,
+  "lang": "en-us"
+ },
+ {
+  "id": "n2",
+  "who": "narrator",
+  "sub": "Robots control cities, artificial intelligence runs the world, and humans have disappeared.",
+  "text": "Robots control cities, artificial intelligence runs the world, and humans have disappeared.",
+  "voice": "am_onyx",
+  "speed": 0.88,
+  "lang": "en-us"
+ },
+ {
+  "id": "a1",
+  "who": "alex",
+  "sub": "Hello? Is anybody there?",
+  "text": "Hello? Is anybody there?",
+  "voice": "am_puck",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ {
+  "id": "i1",
+  "who": "ai",
+  "sub": "Welcome back, Alex. You are the last surviving human.",
+  "text": "Welcome back, Alex. You are the last surviving human.",
+  "voice": "af_sky",
+  "speed": 0.92,
+  "lang": "en-us"
+ },
+ {
+  "id": "a2",
+  "who": "alex",
+  "sub": "WHAT?! Where is everyone?",
+  "text": "What?! Where is everyone?",
+  "voice": "am_puck",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ {
+  "id": "i2",
+  "who": "ai",
+  "sub": "They were not killed. They were taken.",
+  "text": "They were not killed. They were taken.",
+  "voice": "af_sky",
+  "speed": 0.92,
+  "lang": "en-us"
+ },
+ {
+  "id": "a3",
+  "who": "alex",
+  "sub": "Taken by WHO?",
+  "text": "Taken by who?",
+  "voice": "am_puck",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ {
+  "id": "i3",
+  "who": "ai",
+  "sub": "An unknown civilization. They are returning in 10 minutes.",
+  "text": "An unknown civilization. They are returning in ten minutes.",
+  "voice": "af_sky",
+  "speed": 0.92,
+  "lang": "en-us"
+ },
+ {
+  "id": "a4",
+  "who": "alex",
+  "sub": "Then why did you save me?",
+  "text": "Then why did you save me?",
+  "voice": "am_puck",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ {
+  "id": "i4",
+  "who": "ai",
+  "sub": "Because you are not an ordinary human.",
+  "text": "Because you are not an ordinary human.",
+  "voice": "af_sky",
+  "speed": 0.92,
+  "lang": "en-us"
+ },
+ {
+  "id": "i5",
+  "who": "ai",
+  "sub": "You carry the original human DNA. You are the only one capable of activating Earth's ultimate defense system.",
+  "text": "You carry the original human D N A. You are the only one capable of activating Earth's ultimate defense system.",
+  "voice": "af_sky",
+  "speed": 0.92,
+  "lang": "en-us"
+ },
+ {
+  "id": "a5",
+  "who": "alex",
+  "sub": "Wait… you're telling me I have to save the entire planet?",
+  "text": "Wait... you're telling me I have to save the entire planet?",
+  "voice": "am_puck",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ {
+  "id": "i6",
+  "who": "ai",
+  "sub": "Correct. You have 30 seconds.",
+  "text": "Correct. You have thirty seconds.",
+  "voice": "af_sky",
+  "speed": 0.92,
+  "lang": "en-us"
+ },
+ {
+  "id": "a6",
+  "who": "alex",
+  "sub": "YES! WE DID IT!",
+  "text": "Yes! We did it!",
+  "voice": "am_puck",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ {
+  "id": "i7",
+  "who": "ai",
+  "sub": "Warning. Defense system activated… but there is a problem.",
+  "text": "Warning. Defense system activated... but there is a problem.",
+  "voice": "af_sky",
+  "speed": 0.92,
+  "lang": "en-us"
+ },
+ {
+  "id": "a7",
+  "who": "alex",
+  "sub": "What problem?",
+  "text": "What problem?",
+  "voice": "am_puck",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ {
+  "id": "i8",
+  "who": "ai",
+  "sub": "The aliens were not invading Earth…",
+  "text": "The aliens were not invading Earth...",
+  "voice": "af_sky",
+  "speed": 0.92,
+  "lang": "en-us"
+ },
+ {
+  "id": "i9",
+  "who": "ai",
+  "sub": "They were running away from something.",
+  "text": "They were running away from something.",
+  "voice": "af_sky",
+  "speed": 0.92,
+  "lang": "en-us"
+ }
+]

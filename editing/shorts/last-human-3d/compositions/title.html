@@ -1,0 +1,18 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ti { position: absolute; left: 120px; width: 720px; top: 330px; text-align: center; font-family: "Archivo Black", sans-serif; color: #e9f6ff; line-height: .98; text-shadow: 0 0 24px #38e8ff; }
+    #ti-a { display: block; font-size: 58px; letter-spacing: .08em; }
+    #ti-b { display: block; font-size: 96px; color: #38e8ff; }
+  </style>
+  <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
+    <div id="ti" class="clip" data-start="0" data-duration="3.4" data-track-index="1"><span id="ti-a">THE LAST HUMAN</span><span id="ti-b">ON EARTH</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ti-a", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: "back.out(2)" }, .05);
+    tl.fromTo("#ti-b", { scale: 1.25, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: .6, ease: "power3.out" }, .35);
+    tl.to("#ti", { y: -30, opacity: 0, duration: .25, ease: "power2.in" }, 3.1);
+    window.__timelines["title"] = tl;
+  </script>
+</template>
