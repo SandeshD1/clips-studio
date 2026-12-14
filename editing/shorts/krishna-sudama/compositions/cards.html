@@ -1,0 +1,19 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .card { position: absolute; left: 120px; width: 720px; text-align: center; }
+    #k1 { top: 420px; font-family: "Playfair Display", serif; font-weight: 800; font-style: italic; color: #fff6e6; font-size: 46px; line-height: 1.2; text-shadow: 0 4px 22px rgba(80,20,40,.7); }
+    #k2 { top: 760px; font-family: "Montserrat", sans-serif; font-weight: 900; color: #ffd36a; font-size: 64px; line-height: 1.05; text-shadow: 0 4px 26px rgba(120,30,0,.7), 0 0 18px rgba(255,190,80,.5); }
+  </style>
+  <div id="root" data-composition-id="cards" data-width="1080" data-height="1920">
+    <div id="k1" class="clip card" data-start="0" data-duration="6.0" data-track-index="1"><span id="k1a" style="display:inline-block">“God doesn’t measure the gift,<br>but the love behind it.”</span></div>
+    <div id="k2" class="clip card" data-start="2.6000000000000014" data-duration="3.4" data-track-index="1"><span id="k2a" style="display:inline-block">KRISHNA’S TRUE FRIENDSHIP!<svg viewBox="0 0 32 29" width="84" height="76" style="display:inline-block;vertical-align:middle;margin-left:10px"><path d="M16 29 C16 29 0 18 0 8.5 C0 3.5 4 0 8.5 0 C12 0 14.5 2 16 4.5 C17.5 2 20 0 23.5 0 C28 0 32 3.5 32 8.5 C32 18 16 29 16 29Z" fill="#ff3d5a"/></svg></span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#k1a", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.0, ease: "power3.out" }, 0 + .1);
+    tl.fromTo("#k2a", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .7, ease: "back.out(2.2)" }, 2.6000000000000014);
+    tl.fromTo("#k2a svg", { scale: 1 }, { scale: 1.18, duration: .35, yoyo: true, repeat: 5, ease: "sine.inOut", transformOrigin: "50% 50%" }, 2.6000000000000014 + .8);
+    window.__timelines["cards"] = tl;
+  </script>
+</template>
