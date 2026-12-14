@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .card { position: absolute; left: 120px; width: 720px; text-align: center; }
+    #k1 { top: 330px; font-family: "Playfair Display", serif; font-weight: 800; font-style: italic; color: #fff6e6; font-size: 46px; line-height: 1.2; text-shadow: 0 4px 22px rgba(60,30,60,.75); }
+    #k1a { background: rgba(14,16,44,.55); padding: 16px 30px 20px; border-radius: 26px; }
+    #k2 { top: 560px; font-family: "Montserrat", sans-serif; font-weight: 900; color: #ffffff; font-size: 60px; line-height: 1.05; text-shadow: 0 4px 26px rgba(0,20,80,.8), 0 0 22px rgba(110,170,255,.7); }
+  </style>
+  <div id="root" data-composition-id="cards" data-width="1080" data-height="1920">
+    <div id="k1" class="clip card" data-start="0" data-duration="6.0" data-track-index="1"><span id="k1a" style="display:inline-block">“True greatness lies in<br>protecting others.”</span></div>
+    <div id="k2" class="clip card" data-start="2.5999999999999943" data-duration="3.4" data-track-index="1"><span id="k2a" style="display:inline-block"><svg viewBox="0 0 40 60" width="56" height="84" style="display:block;margin:0 auto 14px"><g fill="none" stroke="#9fd0ff" stroke-width="4" stroke-linecap="round"><path d="M20 58 V12"/><path d="M6 6 V20 Q6 30 20 30 Q34 30 34 20 V6"/><path d="M20 4 V14"/></g><g fill="#9fd0ff"><path d="M6 0 L10 8 H2Z"/><path d="M34 0 L38 8 H30Z"/><path d="M20 0 L24 8 H16Z"/></g></svg>SHIVA DRANK THE DEADLIEST POISON!</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#k1a", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.0, ease: "power3.out" }, 0 + .1);
+    tl.fromTo("#k2a", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .7, ease: "back.out(2.2)" }, 2.5999999999999943);
+    tl.fromTo("#k2a svg", { scale: 1 }, { scale: 1.18, duration: .35, yoyo: true, repeat: 5, ease: "sine.inOut", transformOrigin: "50% 50%" }, 2.5999999999999943 + .8);
+    window.__timelines["cards"] = tl;
+  </script>
+</template>

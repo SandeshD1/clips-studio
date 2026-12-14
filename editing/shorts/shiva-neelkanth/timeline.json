@@ -1,0 +1,165 @@
+{
+ "dur": 70.31,
+ "shots": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 9.46
+  },
+  {
+   "id": "ocean",
+   "start": 9.46,
+   "end": 18.35
+  },
+  {
+   "id": "poison",
+   "start": 18.35,
+   "end": 25.14
+  },
+  {
+   "id": "danger",
+   "start": 25.14,
+   "end": 30.14
+  },
+  {
+   "id": "fear",
+   "start": 30.14,
+   "end": 33.81
+  },
+  {
+   "id": "plea",
+   "start": 33.81,
+   "end": 39.29
+  },
+  {
+   "id": "drink",
+   "start": 39.29,
+   "end": 43.14
+  },
+  {
+   "id": "parvati",
+   "start": 43.14,
+   "end": 48.14
+  },
+  {
+   "id": "blue",
+   "start": 48.14,
+   "end": 51.8
+  },
+  {
+   "id": "neelkanth",
+   "start": 51.8,
+   "end": 57.13
+  },
+  {
+   "id": "dawn",
+   "start": 57.13,
+   "end": 64.31
+  },
+  {
+   "id": "end",
+   "start": 64.31,
+   "end": 70.31
+  }
+ ],
+ "beats": {
+  "title1": 3.0,
+  "erupt": 20.7,
+  "name": 23.0,
+  "kneel": 35.46,
+  "open": 37.76,
+  "gather": 39.64,
+  "sip": 41.34,
+  "hold": 44.589999999999996,
+  "turn": 49.489999999999995,
+  "pullback": 59.68,
+  "card1": 64.31,
+  "card2": 66.91
+ },
+ "lines": [
+  {
+   "id": "n1",
+   "start": 0.5,
+   "dur": 4.994,
+   "who": "narrator",
+   "sub": "Did you know Lord Shiva once drank the deadliest poison in the entire universe?"
+  },
+  {
+   "id": "n2",
+   "start": 5.84,
+   "dur": 3.116,
+   "who": "narrator",
+   "sub": "But why would the most powerful god risk his own life?"
+  },
+  {
+   "id": "n3",
+   "start": 9.56,
+   "dur": 8.491,
+   "who": "narrator",
+   "sub": "Long ago, gods and demons joined forces to churn the cosmic ocean in search of Amrit, the nectar of immortality."
+  },
+  {
+   "id": "n4",
+   "start": 18.4,
+   "dur": 6.389,
+   "who": "narrator",
+   "sub": "But before the nectar appeared, something terrifying emerged: a deadly poison called Halahala!"
+  },
+  {
+   "id": "n5",
+   "start": 25.19,
+   "dur": 4.649,
+   "who": "narrator",
+   "sub": "The poison was so powerful that it threatened to destroy all creation."
+  },
+  {
+   "id": "n6",
+   "start": 30.19,
+   "dur": 3.271,
+   "who": "narrator",
+   "sub": "Gods became terrified. Nobody could stop it."
+  },
+  {
+   "id": "n7",
+   "start": 33.86,
+   "dur": 4.981,
+   "who": "narrator",
+   "sub": "In desperation, they rushed to Lord Shiva and begged him to save the universe."
+  },
+  {
+   "id": "n8",
+   "start": 39.34,
+   "dur": 3.5,
+   "who": "narrator",
+   "sub": "Without hesitation, Shiva drank the deadly poison."
+  },
+  {
+   "id": "n9",
+   "start": 43.19,
+   "dur": 4.654,
+   "who": "narrator",
+   "sub": "But Goddess Parvati quickly held his throat to prevent it from reaching his stomach."
+  },
+  {
+   "id": "n10",
+   "start": 48.19,
+   "dur": 3.112,
+   "who": "narrator",
+   "sub": "The poison remained in his throat, turning it blue!"
+  },
+  {
+   "id": "n11",
+   "start": 51.9,
+   "dur": 4.826,
+   "who": "narrator",
+   "sub": "From that day, Lord Shiva became known as Neelkanth, the blue-throated one."
+  },
+  {
+   "id": "n12",
+   "start": 57.18,
+   "dur": 6.53,
+   "who": "narrator",
+   "sub": "His sacrifice reminds us that true greatness lies in protecting others, even at your own cost!"
+  }
+ ]
+}
