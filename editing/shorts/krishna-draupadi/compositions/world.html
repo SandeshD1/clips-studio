@@ -1,0 +1,21 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #world-cv, #world-ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="world" data-width="1080" data-height="1920">
+    <canvas id="world-cv" width="1080" height="1920"></canvas>
+    <canvas id="world-ov" width="1080" height="1920"></canvas>
+  </div>
+  <script>
+    const cv = document.getElementById("world-cv"), ov = document.getElementById("world-ov");
+    window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+    window.__hf.buildReady["world"] = import("./assets/world3d.js").then((m) => {
+      const world = m.createWorld(cv, ov), o = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(o, { t: 0 }, { t: 75.5, duration: 75.5, ease: "none", onUpdate: () => world.render(o.t) }, 0);
+      world.render(0);
+      window.__timelines["world"] = tl;
+    });
+  </script>
+</template>
