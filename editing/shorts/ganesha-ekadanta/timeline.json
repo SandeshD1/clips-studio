@@ -1,0 +1,177 @@
+{
+ "dur": 68.05,
+ "shots": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 5.57
+  },
+  {
+   "id": "epic",
+   "start": 5.57,
+   "end": 10.13
+  },
+  {
+   "id": "vyasa",
+   "start": 10.13,
+   "end": 15.26
+  },
+  {
+   "id": "pile",
+   "start": 15.26,
+   "end": 20.66
+  },
+  {
+   "id": "arrive",
+   "start": 20.66,
+   "end": 22.75
+  },
+  {
+   "id": "cond1",
+   "start": 22.75,
+   "end": 30.87
+  },
+  {
+   "id": "cond2",
+   "start": 30.87,
+   "end": 34.92
+  },
+  {
+   "id": "writing",
+   "start": 34.92,
+   "end": 38.69
+  },
+  {
+   "id": "snap",
+   "start": 38.69,
+   "end": 41.95
+  },
+  {
+   "id": "resolve",
+   "start": 41.95,
+   "end": 43.91
+  },
+  {
+   "id": "tusk",
+   "start": 43.91,
+   "end": 49.89
+  },
+  {
+   "id": "ekadanta",
+   "start": 49.89,
+   "end": 55.38
+  },
+  {
+   "id": "dawn",
+   "start": 55.38,
+   "end": 62.05
+  },
+  {
+   "id": "end",
+   "start": 62.05,
+   "end": 68.05
+  }
+ ],
+ "beats": {
+  "title1": 3.0,
+  "tusk": 3.5,
+  "grow": 15.71,
+  "flash": 20.56,
+  "finger1": 24.4,
+  "finger2": 33.12,
+  "fast": 34.92,
+  "snap": 40.34,
+  "break": 45.96,
+  "write2": 47.26,
+  "name": 52.14,
+  "pullback": 58.03,
+  "card1": 62.05,
+  "card2": 64.65
+ },
+ "lines": [
+  {
+   "id": "n1",
+   "start": 0.5,
+   "dur": 4.668,
+   "who": "narrator",
+   "sub": "Have you ever wondered why Lord Ganesha has only one complete tusk?"
+  },
+  {
+   "id": "n2",
+   "start": 5.62,
+   "dur": 4.06,
+   "who": "narrator",
+   "sub": "The real reason is connected to the greatest epic ever written!"
+  },
+  {
+   "id": "n3",
+   "start": 10.18,
+   "dur": 4.83,
+   "who": "narrator",
+   "sub": "Thousands of years ago, Sage Vyasa wanted to write the Mahabharata,"
+  },
+  {
+   "id": "n4",
+   "start": 15.31,
+   "dur": 5.049,
+   "who": "narrator",
+   "sub": "but the epic was so enormous that he needed someone who could write without stopping."
+  },
+  {
+   "id": "n5",
+   "start": 20.71,
+   "dur": 1.637,
+   "who": "narrator",
+   "sub": "He chose Lord Ganesha!"
+  },
+  {
+   "id": "n6",
+   "start": 22.8,
+   "dur": 7.773,
+   "who": "narrator",
+   "sub": "Ganesha agreed, but placed one condition: Sage Vyasa must dictate the entire story without pausing."
+  },
+  {
+   "id": "n7",
+   "start": 30.92,
+   "dur": 7.415,
+   "who": "narrator",
+   "sub": "Vyasa accepted, but made his own condition: Ganesha must understand every verse before writing it!"
+  },
+  {
+   "id": "n8",
+   "start": 38.74,
+   "dur": 2.963,
+   "who": "narrator",
+   "sub": "Suddenly, Ganesha's writing instrument broke!"
+  },
+  {
+   "id": "n9",
+   "start": 42.0,
+   "dur": 1.607,
+   "who": "narrator",
+   "sub": "But he refused to stop."
+  },
+  {
+   "id": "n10",
+   "start": 43.96,
+   "dur": 5.481,
+   "who": "narrator",
+   "sub": "Without hesitation, he broke off one of his own tusks and continued writing with it!"
+  },
+  {
+   "id": "n11",
+   "start": 49.94,
+   "dur": 5.089,
+   "who": "narrator",
+   "sub": "That's why Lord Ganesha is known as Ekadanta, the one with a single tusk."
+  },
+  {
+   "id": "n12",
+   "start": 55.43,
+   "dur": 6.022,
+   "who": "narrator",
+   "sub": "His story teaches us that true dedication means never giving up when challenges appear!"
+  }
+ ]
+}

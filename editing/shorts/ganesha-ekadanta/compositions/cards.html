@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .card { position: absolute; left: 120px; width: 720px; text-align: center; }
+    #k1 { top: 330px; font-family: "Playfair Display", serif; font-weight: 800; font-style: italic; color: #fff6e6; font-size: 46px; line-height: 1.2; text-shadow: 0 4px 22px rgba(60,30,60,.75); }
+    #k1a { background: rgba(44,18,8,.55); padding: 16px 30px 20px; border-radius: 26px; }
+    #k2 { top: 560px; font-family: "Montserrat", sans-serif; font-weight: 900; color: #ffffff; font-size: 60px; line-height: 1.05; text-shadow: 0 4px 26px rgba(80,30,0,.8), 0 0 22px rgba(255,190,90,.7); }
+  </style>
+  <div id="root" data-composition-id="cards" data-width="1080" data-height="1920">
+    <div id="k1" class="clip card" data-start="0" data-duration="6.0" data-track-index="1"><span id="k1a" style="display:inline-block">“True dedication means<br>never giving up.”</span></div>
+    <div id="k2" class="clip card" data-start="2.6000000000000085" data-duration="3.4" data-track-index="1"><span id="k2a" style="display:inline-block"><svg viewBox="0 0 40 64" width="54" height="86" style="display:block;margin:0 auto 14px"><path d="M14 4 Q30 20 26 60 Q18 30 6 10 Z" fill="#fff6e6" stroke="#ffc860" stroke-width="2.5" stroke-linejoin="round"/></svg>GANESHA BROKE HIS OWN TUSK!</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#k1a", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.0, ease: "power3.out" }, 0 + .1);
+    tl.fromTo("#k2a", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .7, ease: "back.out(2.2)" }, 2.6000000000000085);
+    tl.fromTo("#k2a svg", { scale: 1 }, { scale: 1.18, duration: .35, yoyo: true, repeat: 5, ease: "sine.inOut", transformOrigin: "50% 50%" }, 2.6000000000000085 + .8);
+    window.__timelines["cards"] = tl;
+  </script>
+</template>
