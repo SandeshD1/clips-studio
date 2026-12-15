@@ -1,0 +1,24 @@
+<template>
+  <style>
+    @font-face { font-family: "Mukta"; font-weight: 800; src: url("assets/fonts/mukta-800-deva.woff2") format("woff2"); unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+    @font-face { font-family: "Mukta"; font-weight: 800; src: url("assets/fonts/mukta-800-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+    @font-face { font-family: "Rozha One"; font-weight: 400; src: url("assets/fonts/rozha-deva.woff2") format("woff2"); unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+    @font-face { font-family: "Rozha One"; font-weight: 400; src: url("assets/fonts/rozha-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+    #root { position: absolute; inset: 0; }
+    .card { position: absolute; left: 120px; width: 720px; text-align: center; }
+    #k1 { top: 290px; font-family: "Rozha One", serif; font-weight: 400; color: #fff6e6; font-size: 52px; line-height: 1.3; text-shadow: 0 4px 22px rgba(60,30,60,.75); }
+    #k1a { background: rgba(44,18,8,.55); padding: 16px 30px 20px; border-radius: 26px; }
+    #k2 { top: 500px; font-family: "Mukta", sans-serif; font-weight: 800; color: #ffffff; font-size: 64px; line-height: 1.2; text-shadow: 0 4px 26px rgba(80,30,0,.8), 0 0 22px rgba(255,190,90,.7); }
+  </style>
+  <div id="root" data-composition-id="cards" data-width="1080" data-height="1920">
+    <div id="k1" class="clip card" data-start="0" data-duration="6.2" data-track-index="1"><span id="k1a" style="display:inline-block">“सच्ची भक्ति दिखावे में नहीं,<br>दिल में बसती है।”</span></div>
+    <div id="k2" class="clip card" data-start="2.5999999999999943" data-duration="3.6" data-track-index="1"><span id="k2a" style="display:inline-block"><svg viewBox="0 0 80 110" width="80" height="110" style="display:block;margin:0 auto 14px"><rect x="8" y="6" width="6" height="100" rx="3" fill="#f6d36a"/><path d="M14 10 L72 26 L50 38 L72 52 L14 60 Z" fill="#ff7a1a" stroke="#ffd060" stroke-width="2.5" stroke-linejoin="round"/><text x="34" y="44" font-size="20" fill="#fff6e6" font-family="Mukta" font-weight="800" text-anchor="middle">ॐ</text></svg>जय श्री राम!</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#k1a", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.0, ease: "power3.out" }, 0 + .1);
+    tl.fromTo("#k2a", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .7, ease: "back.out(2.2)" }, 2.5999999999999943);
+    tl.fromTo("#k2a svg", { rotation: -6 }, { rotation: 6, duration: .5, yoyo: true, repeat: 5, ease: "sine.inOut", transformOrigin: "10% 100%" }, 2.5999999999999943 + .5);
+    window.__timelines["cards"] = tl;
+  </script>
+</template>
