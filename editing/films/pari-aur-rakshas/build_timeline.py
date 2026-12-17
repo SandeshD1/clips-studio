@@ -29,7 +29,7 @@ for sc, sh, ids, hold in PLAN:
 DUR = round(shots[-1]['t1'], 2)
 LN = {l['id']: l for l in lines}; SH = {s['id']: s for s in shots}
 B = {'title': 2.6, 'wink': LN['s1d']['t0'] + .9, 'shawl': SH['shawl']['t0'] + .4, 'wrap': SH['shawl']['t0'] + 1.2,
-     'b1': LN['s3d']['t0'] + .3, 'b2': LN['s3d']['t0'] + 1.8, 'b3': LN['s3d']['t0'] + 3.5, 'b4': LN['s3d']['t0'] + 5.4,
+     'b1': LN['s3d']['t0'] + .2, 'b2': LN['s3d']['t0'] + 1.0, 'b3': LN['s3d']['t0'] + 2.9, 'b4': LN['s3d']['t0'] + 5.9,
      'smile': LN['s2f']['t0'] - .3, 'go': SH['leave']['t0'] + .6, 'look': SH['leave']['t0'] + 1.8, 'iris': SH['end']['t0']}
 TL = {'dur': DUR, 'lines': lines, 'shots': shots, 'beats': {k: round(v, 2) for k, v in B.items()}}
 json.dump(TL, open(os.path.join(HERE, 'timeline.json'), 'w'), ensure_ascii=False, indent=1)

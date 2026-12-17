@@ -37,6 +37,9 @@ def dur(p):
 durs = {}
 # Kokoro voices: one batch through lemo-opuscar
 kok = [L for L in lines if L['voice'] not in PIPER]
+# Hindi text must go to Kokoro with lang "hi": its default (en-us) reads Devanagari through the English phonemiser and
+# wraps every phrase in spoken language-switch junk ("ही … इनुस")
+kok = [{**L, 'lang': L.get('lang') or ('hi' if any('\u0900' <= ch <= '\u097f' for ch in L['text']) else 'en-us')} for L in kok]
 if kok:
     with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f: json.dump(kok, f, ensure_ascii=False)
     subprocess.run([os.path.join(LIB, '.venv/bin/python'), os.path.join(LIB, 'core/tts/tts.py'), f.name, out], check=True)
