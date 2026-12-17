@@ -1,0 +1,35 @@
+गजमुख — "भगवान गणेश का सिर हाथी का क्यों है?": credits
+
+Story and narration text
+  The channel owner's own Hindi script, retelling the Puranic story of Ganesha's birth and his elephant head.
+
+Picture
+  Painted entirely in code in the Impasto Oil Painting (palette knife) style of the Lemo-Opuscar library (MIT):
+  its renderer js/engine/impasto.js and the reference-to-strokes painter js/engine/plate.js.
+  The characters (the boy Ganesha, Parvati, Shiva, Gajmukh Ganesha) and every set are new for this film.
+  It uses no images, footage or AI-generated pictures.
+
+Narration (offline TTS)
+  Piper hi_IN "pratham" (rhasspy/piper-voices). Voice licence CC BY-NC-SA 4.0: non-commercial use only.
+  Credit line: "Voice: Piper / pratham, CC BY-NC-SA 4.0"
+
+Music
+  An original score in D composed in mix.py: a synthesised tanpura and "Om" drone, with CC0 samples from
+    VS Chamber Orchestra: Community Edition and Versilian Community Sample Library (Versilian Studios), FreePats.
+  Instruments: flute (as bansuri), harp, erhu, cellos, violins, horn, trombone, organ, glockenspiel, tubular bells,
+  Nepal bells, gong, timpani, frame drum, toms, gran cassa, cymbals, tambourine.
+
+Sound effects
+  Synthesised in mix.py: palette-knife scrapes, wind, lamp crackle, wet paint dabs, thunder, the flash, the staff.
+
+Fonts
+  Mukta and Rozha One, SIL Open Font License 1.1.
+
+The narration voice is non-commercial (CC BY-NC-SA 4.0). Everything else is free for commercial use.
+To monetise the film, re-voice it with a Kokoro voice (Apache 2.0) in lines.json and re-run build.sh.
+
+YouTube upload copy
+  Title: आखिर गणेश जी का सिर हाथी का कैसे हुआ? 😱🐘
+  Description: जानिए भगवान गणेश के जन्म और उनके गजमुख बनने की अद्भुत पौराणिक कथा।
+  Hashtags: #गणेशजी #गणपतिबप्पा #भगवानशिव #पौराणिककथा #सनातनधर्म #Ganesh #Mahadev #Shorts
+  Thumbnail: thumbnail.jpg ("गणेश जी का सिर हाथी का कैसे हुआ? 😱")
