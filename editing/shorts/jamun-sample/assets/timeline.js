@@ -1,0 +1,1 @@
+window.TL = {"dur": 5.31, "shots": [{"id": "mirror", "start": 0, "end": 5.31}], "beats": {"title1": 1.6, "tear": 1.2}, "lines": [{"id": "n1", "start": 0.5, "dur": 4.209, "who": "jamuni", "sub": "काश… मेरा रंग भी आम जैसा सुनहरा होता…"}]};

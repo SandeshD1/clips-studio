@@ -1,0 +1,4 @@
+@font-face { font-family: 'Mukta'; src: url(mukta-800-deva.woff2) format('woff2'); font-weight: 800; font-display: block; }
+@font-face { font-family: 'Mukta'; src: url(mukta-800-latin.woff2) format('woff2'); font-weight: 800; unicode-range: U+0000-00FF, U+2000-206F; font-display: block; }
+@font-face { font-family: 'Rozha'; src: url(rozha-deva.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: 'Rozha'; src: url(rozha-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; font-display: block; }

@@ -1,0 +1,28 @@
+परी और राक्षस (The Fairy and the Demon): credits
+
+Story and dialogue
+  The channel owner's own short Hindi script. All characters are original.
+
+Picture
+  Drawn entirely in code in the Mid-century Cartoon style of the Lemo-Opuscar library (MIT): its engine js/engine/toon.js and the hand and arm rig in js/engine/chars.js.
+  The characters (Meera, Tanya, Kabir), the sets and the auto-rickshaw are new for this film. It uses no images, footage or AI-generated pictures.
+
+Voices (offline TTS)
+  Meera: Kokoro hf_alpha (Apache 2.0)
+  Tanya: Kokoro hf_beta (Apache 2.0)
+  Kabir: Piper hi_IN "pratham" (rhasspy/piper-voices). Voice licence CC BY-NC-SA 4.0: non-commercial use only.
+         Credit line: "Voice: Piper / pratham, CC BY-NC-SA 4.0"
+
+Music
+  An original cool-jazz score composed in mix.py with CC0 samples:
+    VS Chamber Orchestra: Community Edition and Versilian Community Sample Library (Versilian Studios)
+  Instruments: vibraphone, pizzicato bass, flute, glockenspiel, hi-hat. The brushes are synthesised.
+
+Sound effects
+  Synthesised in mix.py: wings, footsteps, glass clinks, teeth chatter, the shawl, the auto horn and engine, whooshes. Pops, dings and steps come from the Lemo-Opuscar sfx module.
+
+Fonts
+  Mukta and Rozha One, SIL Open Font License 1.1.
+
+The voice of Kabir is non-commercial (CC BY-NC-SA 4.0). Everything else is free for commercial use.
+To monetise the film, re-voice Kabir with a Kokoro male voice (hm_omega or hm_psi, Apache 2.0) and re-run build.sh.
